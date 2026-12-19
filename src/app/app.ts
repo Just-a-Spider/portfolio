@@ -56,6 +56,7 @@ export class App implements AfterViewInit {
     github: 'https://github.com/Just-a-Spider',
     linkedin: 'https://www.linkedin.com/in/andre-argando%C3%B1a-3011a6263/',
     npmBlobatar: 'https://www.npmjs.com/package/@just-a-spider/blobatar-ng',
+    sponsors: 'https://github.com/sponsors/Just-a-Spider',
     cvEn: 'cv-andre-argandona-en.pdf',
     cvEs: 'cv-andre-argandona-es.pdf'
   };

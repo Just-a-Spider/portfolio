@@ -36,10 +36,11 @@
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text-main);
   text-decoration: none;
   cursor: pointer;
@@ -82,7 +83,7 @@
   color: var(--accent-purple);
   font-weight: 600;
   background: var(--accent-purple-dim);
-  border-color: rgba(168, 85, 247, 0.3);
+  border-color: var(--accent-matcha-border);
 }
 
 .nav-actions {
@@ -115,7 +116,7 @@
 
 .lang-pill.active {
   background: var(--accent-purple);
-  color: #141312;
+  color: #121418;
 }
 
 .nav-socials {
@@ -217,4 +218,16 @@
   .nav-socials {
     display: none;
   }
+}
+
+.nav-pixel-icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.nav-logo:hover .nav-pixel-icon {
+  transform: translateY(-1px);
 }

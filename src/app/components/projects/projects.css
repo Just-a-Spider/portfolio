@@ -48,7 +48,7 @@
   font-size: 0.75rem;
   color: var(--accent-tangerine);
   background: var(--accent-tangerine-dim);
-  border: 1px solid rgba(249, 115, 22, 0.28);
+  border: 1px solid var(--accent-matcha-border);
   padding: 4px 10px;
   border-radius: var(--radius-sm);
   font-weight: 600;

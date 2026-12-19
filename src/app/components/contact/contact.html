@@ -62,6 +62,10 @@
             <i class="fab fa-npm"></i>
             <span>@just-a-spider/blobatar-ng</span>
           </a>
+          <a [href]="profile().sponsors" target="_blank" rel="noopener noreferrer" class="social-pill sponsor-pill font-mono">
+            <i class="fas fa-heart"></i>
+            <span>Sponsors</span>
+          </a>
         </div>
       </div>
     </div>
@@ -72,7 +76,10 @@
 <footer class="app-footer">
   <div class="app-container">
     <div class="footer-inner">
-      <p class="footer-copy">© 2026 Gustavo Andre Argandoña Becerra · Crafted with Angular 22 & TypeScript.</p>
+      <div class="footer-brand">
+        <img src="assets/pixel/sprite_happy_heart.png" alt="Andre Argandoña" class="footer-sprite pixel-art" width="32" height="32" />
+        <p class="footer-copy">© 2026 Andre Argandoña · Crafted with Angular 22 &amp; TypeScript.</p>
+      </div>
       <div class="footer-links">
         <a [href]="profile().github" target="_blank" rel="noopener noreferrer" class="font-mono">GitHub</a>
         <a [href]="profile().linkedin" target="_blank" rel="noopener noreferrer" class="font-mono">LinkedIn</a>

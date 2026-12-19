@@ -9,33 +9,73 @@
         </div>
         <div class="hero-meta-indicator font-mono">
           <i class="fas fa-terminal"></i>
-          <span>{{ profile().location }} · Full-Stack & Systems</span>
+          <span>{{ profile().location }} · Full-Stack &amp; Systems</span>
         </div>
       </div>
 
-      <!-- Main Headline -->
-      <h1 class="hero-title">
-        {{ t().hero.titleMain }} <br>
-        <span class="text-accent">{{ t().hero.titleHighlight }}</span> <br>
-        <span class="text-oat">{{ t().hero.titleSuffix }}</span>
-      </h1>
+      <!-- Main Split: Editorial Narrative + Recruiter System Spec Card -->
+      <div class="hero-body-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            {{ t().hero.titleMain }} <br>
+            <span class="text-accent">{{ t().hero.titleHighlight }}</span> <br>
+            <span class="text-oat">{{ t().hero.titleSuffix }}</span>
+          </h1>
 
-      <!-- Natural Developer Narrative -->
-      <p class="hero-subtitle">
-        {{ t().hero.subtitle }}
-      </p>
+          <p class="hero-subtitle">
+            {{ t().hero.subtitle }}
+          </p>
 
-      <!-- Primary Action CTA Group -->
-      <div class="hero-cta-group">
-        <button (click)="viewProjects.emit()" class="btn btn-primary">
-          <i class="fas fa-layer-group"></i> {{ t().hero.viewProjectsBtn }}
-        </button>
-        <a [href]="getResumeLink()" target="_blank" download class="btn btn-secondary">
-          <i class="fas fa-download"></i> {{ t().hero.downloadCvBtn }}
-        </a>
-        <button (click)="copyEmail.emit()" class="btn btn-secondary">
-          <i class="fas fa-copy"></i> {{ t().hero.copyEmailBtn }}
-        </button>
+          <!-- Primary Action CTA Group -->
+          <div class="hero-cta-group">
+            <button (click)="viewProjects.emit()" class="btn btn-primary">
+              <i class="fas fa-layer-group"></i> {{ t().hero.viewProjectsBtn }}
+            </button>
+            <a [href]="getResumeLink()" target="_blank" download class="btn btn-secondary">
+              <i class="fas fa-download"></i> {{ t().hero.downloadCvBtn }}
+            </a>
+            <button (click)="copyEmail.emit()" class="btn btn-secondary">
+              <i class="fas fa-copy"></i> {{ t().hero.copyEmailBtn }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Technical Spec Sheet -->
+        <aside class="hero-spec-card" aria-label="Technical profile summary">
+          <span class="corner-tick tl" aria-hidden="true"></span>
+          <span class="corner-tick tr" aria-hidden="true"></span>
+          <span class="corner-tick bl" aria-hidden="true"></span>
+          <span class="corner-tick br" aria-hidden="true"></span>
+
+          <div class="spec-card-header">
+            <span class="spec-card-title font-pixel">{{ specTitle() }}</span>
+            <span class="spec-card-status font-mono">
+              <span class="spec-live-dot"></span>
+              ONLINE
+            </span>
+          </div>
+
+          <dl class="spec-list">
+            @for (row of specRows(); track row.label) {
+              <div class="spec-row">
+                <dt class="spec-key font-mono">{{ row.label }}</dt>
+                <dd class="spec-val" [class.spec-val-accent]="row.accent">{{ row.value }}</dd>
+              </div>
+            }
+          </dl>
+
+          <div class="spec-card-footer">
+            <a [href]="profile().github" target="_blank" rel="noopener noreferrer" class="spec-link font-mono">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a [href]="profile().linkedin" target="_blank" rel="noopener noreferrer" class="spec-link font-mono">
+              <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a [href]="profile().npmBlobatar" target="_blank" rel="noopener noreferrer" class="spec-link font-mono">
+              <i class="fab fa-npm"></i> NPM
+            </a>
+          </div>
+        </aside>
       </div>
 
       <!-- Integrated Capability Metrics Shelf -->
